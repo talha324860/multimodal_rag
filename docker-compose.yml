@@ -1,0 +1,22 @@
+# ==============================================================================
+# Multimodal RAG - Minimal Infrastructure
+# ------------------------------------------------------------------------------
+# Sadece Qdrant (vector DB) ayaga kalkar.
+# Calistirmak icin: docker compose up -d
+# Durdurmak icin:   docker compose down
+# Volume'lari silmek (TUM VECTOR DATAYI SILER): docker compose down -v
+# ==============================================================================
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: rag-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # HTTP API + Dashboard
+      - "6334:6334"   # gRPC API (daha hizli)
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  qdrant_data:
